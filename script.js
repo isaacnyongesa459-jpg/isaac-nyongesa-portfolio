@@ -49,3 +49,21 @@ if ('IntersectionObserver' in window && !reducedMotion) {
 } else {
   revealItems.forEach((item) => item.classList.add('is-visible'));
 }
+
+const contactForm = document.querySelector('#contact-form');
+contactForm?.addEventListener('submit', (event) => {
+  event.preventDefault();
+  if (!contactForm.reportValidity()) return;
+
+  const fields = new FormData(contactForm);
+  const recipient = contactForm.dataset.email;
+  const subject = String(fields.get('subject') || '').trim();
+  const body = [
+    `Name: ${String(fields.get('name') || '').trim()}`,
+    `Email: ${String(fields.get('email') || '').trim()}`,
+    '',
+    String(fields.get('message') || '').trim(),
+  ].join('\n');
+
+  window.location.href = `mailto:${recipient}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+});
